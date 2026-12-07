@@ -1,0 +1,54 @@
+﻿@model TicketDesk.Web.Models.Ticket
+@{
+    ViewData["Title"] = $"Detalle Ticket #{Model.Id}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Ticket #@Model.Id &mdash; @Model.Titulo</h5>
+                <span class="badge bg-info text-dark fs-6">@Model.Estado</span>
+            </div>
+            <div class="card-body p-4">
+                <div class="row mb-3">
+                    <div class="col-sm-4"><strong>Categoría:</strong> @Model.Categoria</div>
+                    <div class="col-sm-4"><strong>Prioridad:</strong> @Model.Prioridad</div>
+                    <div class="col-sm-4"><strong>Técnico:</strong> @(Model.TecnicoAsignado ?? "Sin asignar")</div>
+                </div>
+                <div class="row mb-3 small text-muted">
+                    <div class="col-sm-4"><strong>Creado:</strong> @Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</div>
+                    <div class="col-sm-4"><strong>Límite SLA:</strong> <span class="text-danger fw-bold">@Model.FechaLimiteSLA.ToString("dd/MM/yyyy HH:mm")</span></div>
+                    <div class="col-sm-4"><strong>Solicitante:</strong> @Model.SolicitanteCorreo</div>
+                </div>
+
+                <hr />
+                <h6 class="fw-bold">Descripción de la Incidencia</h6>
+                <p class="bg-light p-3 rounded">@Model.Descripcion</p>
+
+                <h6 class="fw-bold mt-3">Nota de Resolución</h6>
+                <p class="bg-light p-3 rounded">
+                    @(string.IsNullOrWhiteSpace(Model.NotaResolucion) ? "Aún no se ha registrado nota de resolución." : Model.NotaResolucion)
+                </p>
+
+                @if (Model.FechaCierre.HasValue)
+                {
+                    <p class="text-success small fw-semibold mb-0">
+                        <i class="bi bi-check-circle me-1"></i>Ticket cerrado el @Model.FechaCierre.Value.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+                }
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+                    @if (Model.Estado != "Cerrado")
+                    {
+                        <div class="d-flex gap-2">
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Editar</a>
+                            <a asp-action="Manage" asp-route-id="@Model.Id" class="btn btn-success">Gestionar Estado / Cerrar</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,118 @@
+﻿@model TicketDesk.Web.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Panel de Control</h2>
+        <p class="text-muted mb-0">Resumen operativo de incidencias y tiempos SLA</p>
+    </div>
+    <a asp-controller="Tickets" asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Nuevo Ticket
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg">
+        <div class="card border-0 shadow-sm h-100 border-start border-4 border-primary">
+            <div class="card-body">
+                <div class="text-muted small fw-semibold text-uppercase">Total Tickets</div>
+                <div class="fs-2 fw-bold text-dark" id="stat-total">@Model.TotalTickets</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card border-0 shadow-sm h-100 border-start border-4 border-warning">
+            <div class="card-body">
+                <div class="text-muted small fw-semibold text-uppercase">Abiertos</div>
+                <div class="fs-2 fw-bold text-warning" id="stat-abiertos">@Model.Abiertos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card border-0 shadow-sm h-100 border-start border-4 border-info">
+            <div class="card-body">
+                <div class="text-muted small fw-semibold text-uppercase">En Proceso</div>
+                <div class="fs-2 fw-bold text-info" id="stat-proceso">@Model.EnProceso</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card border-0 shadow-sm h-100 border-start border-4 border-success">
+            <div class="card-body">
+                <div class="text-muted small fw-semibold text-uppercase">Resueltos / Cerrados</div>
+                <div class="fs-2 fw-bold text-success" id="stat-resueltos">@Model.ResueltosYCerrados</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg">
+        <div class="card border-0 shadow-sm h-100 border-start border-4 border-danger">
+            <div class="card-body">
+                <div class="text-muted small fw-semibold text-uppercase">Críticos Activos</div>
+                <div class="fs-2 fw-bold text-danger" id="stat-criticos">@Model.CriticosActivos</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">Últimos Tickets Registrados</h5>
+        <a asp-controller="Tickets" asp-action="Index" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Título</th>
+                    <th>Categoría</th>
+                    <th>Prioridad</th>
+                    <th>Estado</th>
+                    <th>Límite SLA</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.TicketsRecientes)
+                {
+                    <tr>
+                        <td class="fw-bold">#@item.Id</td>
+                        <td>@item.Titulo</td>
+                        <td><span class="badge bg-secondary">@item.Categoria</span></td>
+                        <td>
+                            @{
+                                var pClass = item.Prioridad switch
+                                {
+                                    "Crítica" => "bg-danger",
+                                    "Alta" => "bg-warning text-dark",
+                                    "Media" => "bg-primary",
+                                    _ => "bg-secondary"
+                                };
+                            }
+                            <span class="badge @pClass">@item.Prioridad</span>
+                        </td>
+                        <td>
+                            @{
+                                var eClass = item.Estado switch
+                                {
+                                    "Abierto" => "bg-warning text-dark",
+                                    "En Proceso" => "bg-info text-dark",
+                                    "Resuelto" => "bg-primary",
+                                    _ => "bg-success"
+                                };
+                            }
+                            <span class="badge @eClass">@item.Estado</span>
+                        </td>
+                        <td class="small">@item.FechaLimiteSLA.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="text-end">
+                            <a asp-controller="Tickets" asp-action="Details" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-primary">Detalle</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

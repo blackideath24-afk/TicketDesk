@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TicketDesk.Tests/TicketDesk.Tests.csproj" />
+  <Project Path="TicketDesk.Web/TicketDesk.Web.csproj" />
+</Solution>

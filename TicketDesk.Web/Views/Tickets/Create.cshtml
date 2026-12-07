@@ -1,0 +1,65 @@
+﻿@model TicketDesk.Web.Models.Ticket
+@{
+    ViewData["Title"] = "Nuevo Ticket";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-dark text-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-plus-circle me-2"></i>Registrar Nueva Incidencia</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Titulo" class="form-label fw-semibold">Título de la incidencia</label>
+                        <input asp-for="Titulo" class="form-control" placeholder="Ej. Falla de conexión en servidor SQL" />
+                        <span asp-validation-for="Titulo" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Categoria" class="form-label fw-semibold">Categoría</label>
+                            <select asp-for="Categoria" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Software">Software</option>
+                                <option value="Red">Red / Conectividad</option>
+                                <option value="Accesos">Accesos y Cuentas</option>
+                                <option value="Base de Datos">Base de Datos</option>
+                            </select>
+                            <span asp-validation-for="Categoria" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Prioridad" class="form-label fw-semibold">Prioridad (Define SLA)</label>
+                            <select asp-for="Prioridad" class="form-select">
+                                <option value="Crítica">Crítica (SLA: 4 horas)</option>
+                                <option value="Alta">Alta (SLA: 12 horas)</option>
+                                <option value="Media" selected>Media (SLA: 24 horas)</option>
+                                <option value="Baja">Baja (SLA: 48 horas)</option>
+                            </select>
+                            <span asp-validation-for="Prioridad" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Descripcion" class="form-label fw-semibold">Descripción detallada</label>
+                        <textarea asp-for="Descripcion" rows="4" class="form-control"
+                                  placeholder="Describa el problema, equipo afectado y pasos para reproducirlo..."></textarea>
+                        <span asp-validation-for="Descripcion" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" id="btnGuardarTicket" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i>Crear Ticket
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
